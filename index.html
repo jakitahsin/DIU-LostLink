@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DIU LostLink — Lost &amp; Found Management System</title>
+  <meta name="description" content="DIU LostLink — Lost & Found Management System for Daffodil International University. Lost Today. Found Tomorrow.">
+  <meta name="theme-color" content="#F3E8FF">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <!-- Poppins (titles) + Inter (body). Falls back to system fonts when offline. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Ambient background ===== -->
+  <canvas id="bgCanvas" class="bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-aura" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <!-- ===== Progress indicator ===== -->
+  <div class="progress" aria-hidden="true"><div class="progress__bar" id="progressBar"></div></div>
+
+  <!-- ===== Presentation stage (designed at 1600 × 900, scaled to fit) ===== -->
+  <main class="viewport" id="viewport">
+    <div class="stage" id="stage">
+
+      <!-- ============================================================
+           SLIDE 01 — THE PRODUCT INTRODUCTION
+      ============================================================ -->
+      <section class="slide slide--intro" data-title="Introduction" aria-label="Slide 1: DIU LostLink">
+        <div class="intro">
+          <div class="intro__copy">
+            <p class="inst reveal" style="--d:.5s">
+              <span class="inst__dot"></span>
+              Daffodil International University
+              <span class="inst__sep">/</span>
+              Department of Software Engineering
+            </p>
+
+            <div class="intro__mark reveal reveal--pop" style="--d:1.15s">
+              <span class="logo-slot" data-logo="icon"></span>
+            </div>
+
+            <h1 class="brand-title reveal" style="--d:1.35s">
+              DIU Lost<span class="grad">Link</span>
+            </h1>
+
+            <p class="brand-sub reveal" style="--d:1.6s">Lost &amp; Found Management System</p>
+
+            <p class="tagline reveal" style="--d:1.85s">
+              <span class="tagline__line"></span>
+              <span class="tagline__text">Lost Today. Found Tomorrow.</span>
+              <span class="tagline__line"></span>
+            </p>
+
+            <div class="intro__meta reveal" style="--d:2.1s">
+              <span class="chip chip--glass">Software Engineering Project Presentation</span>
+              <span class="intro__hint">Press <kbd>→</kbd> to begin</span>
+            </div>
+          </div>
+
+          <div class="intro__scene" id="introScene" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SLIDE 02 — MEET OUR TEAM
+      ============================================================ -->
+      <section class="slide slide--team" data-title="Meet Our Team" aria-label="Slide 2: Meet our team">
+        <header class="s-head s-head--center">
+          <p class="eyebrow reveal"><span class="eyebrow__num">02</span>Meet Our Team</p>
+          <h2 class="s-title reveal" style="--d:.08s">The People Behind <span class="grad">LostLink</span></h2>
+          <p class="s-sub reveal" style="--d:.16s">Three Software Engineering students. One shared goal: a more connected campus.</p>
+        </header>
+        <div class="team-grid" id="teamGrid"></div>
+      </section>
+
+      <!-- ============================================================
+           SLIDE 03 — THE PROBLEM
+      ============================================================ -->
+      <section class="slide slide--problem" data-title="The Problem" aria-label="Slide 3: The problem">
+        <header class="s-head">
+          <p class="eyebrow reveal"><span class="eyebrow__num">03</span>The Problem</p>
+          <h2 class="s-title reveal" style="--d:.08s">Every Lost Item <br>Has a <span class="grad">Story.</span></h2>
+          <p class="s-sub reveal" style="--d:.16s">A small loss can quickly turn into a long, stressful search.</p>
+        </header>
+
+        <svg class="problem-links" viewBox="0 0 1600 900" aria-hidden="true">
+          <path d="M456 420 C 560 420, 600 520, 700 540" />
+          <path d="M456 640 C 560 640, 600 590, 700 600" />
+          <path d="M1144 330 C 1040 330, 1000 470, 900 520" />
+          <path d="M1144 520 C 1040 520, 1000 560, 900 570" />
+          <path d="M1144 710 C 1040 710, 1000 640, 900 620" />
+        </svg>
+
+        <div class="problem-scene reveal reveal--scene" style="--d:.2s" aria-hidden="true">
+          <svg viewBox="0 0 600 540" class="student-svg">
+            <defs>
+              <radialGradient id="pGround" cx=".5" cy=".5" r=".5">
+                <stop offset="0" stop-color="#C084FC" stop-opacity=".35"/>
+                <stop offset="1" stop-color="#C084FC" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="pSpot" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/>
+                <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="pHoodie" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#8154B5"/>
+                <stop offset="1" stop-color="#542780"/>
+              </linearGradient>
+            </defs>
+
+            <!-- campus silhouette -->
+            <g class="ps-campus">
+              <rect x="40" y="150" width="150" height="320" rx="4"/>
+              <rect x="210" y="90" width="180" height="380" rx="4"/>
+              <rect x="410" y="170" width="150" height="300" rx="4"/>
+              <g class="ps-win">
+                <rect x="60" y="175" width="110" height="6" rx="3"/><rect x="60" y="205" width="110" height="6" rx="3"/>
+                <rect x="60" y="235" width="110" height="6" rx="3"/><rect x="60" y="265" width="110" height="6" rx="3"/>
+                <rect x="232" y="115" width="136" height="6" rx="3"/><rect x="232" y="145" width="136" height="6" rx="3"/>
+                <rect x="232" y="175" width="136" height="6" rx="3"/><rect x="232" y="205" width="136" height="6" rx="3"/>
+                <rect x="430" y="195" width="110" height="6" rx="3"/><rect x="430" y="225" width="110" height="6" rx="3"/>
+                <rect x="430" y="255" width="110" height="6" rx="3"/><rect x="430" y="285" width="110" height="6" rx="3"/>
+              </g>
+            </g>
+
+            <polygon points="300,0 175,470 425,470" fill="url(#pSpot)" class="ps-spot"/>
+            <ellipse cx="300" cy="470" rx="260" ry="36" fill="url(#pGround)"/>
+
+            <!-- the student -->
+            <g class="ps-student">
+              <rect x="283" y="380" width="15" height="84" rx="7" fill="#30283A"/>
+              <rect x="303" y="380" width="15" height="84" rx="7" fill="#30283A"/>
+              <ellipse cx="288" cy="466" rx="14" ry="6" fill="#FFFFFF" stroke="#E4D5F5"/>
+              <ellipse cx="314" cy="466" rx="14" ry="6" fill="#FFFFFF" stroke="#E4D5F5"/>
+              <path d="M258 304 Q300 286 342 304 L350 392 Q300 404 250 392 Z" fill="url(#pHoodie)"/>
+              <path d="M262 306 Q248 350 252 386" stroke="#542780" stroke-width="16" stroke-linecap="round" fill="none"/>
+              <path d="M338 308 Q356 336 334 346" stroke="#8154B5" stroke-width="15" stroke-linecap="round" fill="none"/>
+              <rect x="318" y="320" width="18" height="30" rx="4" fill="#C084FC" class="ps-phone"/>
+              <rect x="293" y="282" width="14" height="16" rx="5" fill="#D9AE8C"/>
+              <circle cx="300" cy="262" r="28" fill="#E8C3A2"/>
+              <path d="M272 258 Q274 228 302 230 Q330 230 330 256 Q318 244 300 246 Q284 246 272 258Z" fill="#30283A"/>
+              <circle cx="310" cy="266" r="2.6" fill="#30283A"/>
+              <circle cx="292" cy="266" r="2.6" fill="#30283A"/>
+              <path d="M294 279 Q301 275 308 279" stroke="#30283A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+            </g>
+
+            <!-- missing backpack (dashed outline) -->
+            <g class="ps-missing">
+              <path d="M432 470 V412 a28 28 0 0 1 56 0 V470 Z" />
+              <path d="M450 392 v-8 a10 10 0 0 1 20 0 v8" />
+              <rect x="444" y="430" width="32" height="20" rx="4"/>
+              <text x="460" y="372" text-anchor="middle">?</text>
+            </g>
+
+            <!-- dropped ID card -->
+            <g class="ps-card" transform="rotate(-14 150 450)">
+              <path d="M150 420 Q160 392 182 404" fill="none" stroke="#8154B5" stroke-width="2" opacity=".6"/>
+              <rect x="128" y="424" width="50" height="34" rx="5" fill="#FFFFFF" stroke="#E4D5F5"/>
+              <rect x="128" y="424" width="50" height="9" rx="4" fill="#C084FC"/>
+              <circle cx="141" cy="445" r="6" fill="#D8C4F2"/>
+              <rect x="152" y="440" width="20" height="3.5" rx="1.75" fill="#D8C4F2"/>
+              <rect x="152" y="447" width="14" height="3.5" rx="1.75" fill="#D8C4F2"/>
+            </g>
+
+            <!-- question marks -->
+            <text x="246" y="214" class="ps-q ps-q1">?</text>
+            <text x="350" y="200" class="ps-q ps-q2">?</text>
+            <text x="300" y="176" class="ps-q ps-q3">?</text>
+          </svg>
+        </div>
+
+        <div class="problem-cards" id="problemCards"></div>
+      </section>
+
+      <!-- ============================================================
+           SLIDE 04 — OUR SOLUTION
+      ============================================================ -->
+      <section class="slide slide--solution" data-title="Our Solution" aria-label="Slide 4: Our solution">
+        <div class="solution">
+          <div class="solution__copy">
+            <p class="eyebrow reveal"><span class="eyebrow__num">04</span>Our Solution</p>
+            <h2 class="s-title s-title--stack reveal" style="--d:.08s">
+              One Campus.<br>One Platform.<br><span class="grad">One Connection.</span>
+            </h2>
+            <p class="solution__lead reveal" style="--d:.18s">
+              <strong>DIU LostLink</strong> is a centralized digital Lost &amp; Found Management System that helps
+              students report, discover, search, and claim lost or found belongings.
+            </p>
+            <ul class="solution__points" id="solutionPoints"></ul>
+          </div>
+
+          <!-- Concept dashboard mockup -->
+          <div class="mock reveal reveal--rise" style="--d:.25s" aria-label="Concept dashboard of DIU LostLink">
+            <div class="mock__bar">
+              <span class="mock__dots"><i></i><i></i><i></i></span>
+              <span class="mock__title">DIU LostLink — Dashboard</span>
+              <span class="mock__tag">Concept UI · sample data</span>
+            </div>
+            <div class="mock__body">
+              <aside class="mock__side">
+                <div class="mock__brand"><span class="logo-slot logo-slot--xs" data-logo="icon"></span><b>Lost<span class="grad">Link</span></b></div>
+                <nav class="mock__nav" id="mockNav"></nav>
+              </aside>
+              <div class="mock__main">
+                <div class="mock__top">
+                  <div class="mock__search">
+                    <span class="mock__search-ico" data-icon="search"></span>
+                    <span class="mock__typed" id="mockTyped"></span><span class="mock__caret"></span>
+                  </div>
+                  <span class="mock__btn"><span data-icon="plus"></span>Report Item</span>
+                </div>
+                <div class="mock__stats" id="mockStats"></div>
+                <div class="mock__tabs">
+                  <span class="is-on">Lost Items</span><span>Found Items</span><span>Claimed</span>
+                  <em>Recent records</em>
+                </div>
+                <div class="mock__items" id="mockItems"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SLIDE 05 — KEY FEATURES
+      ============================================================ -->
+      <section class="slide slide--features" data-title="Key Features" aria-label="Slide 5: Key features">
+        <header class="s-head">
+          <p class="eyebrow reveal"><span class="eyebrow__num">05</span>Key Features</p>
+          <h2 class="s-title reveal" style="--d:.08s">Powerful Features. <span class="grad">Simple Experience.</span></h2>
+          <p class="s-sub reveal" style="--d:.16s">Nine core functions — select any card to learn more.</p>
+        </header>
+        <div class="features">
+          <div class="feature-grid" id="featureGrid" role="list"></div>
+          <aside class="feature-panel reveal reveal--rise" style="--d:.5s" id="featurePanel" aria-live="polite"></aside>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SLIDE 06 — HOW IT WORKS
+      ============================================================ -->
+      <section class="slide slide--flow" data-title="How It Works" aria-label="Slide 6: How DIU LostLink works">
+        <header class="s-head s-head--center">
+          <p class="eyebrow reveal"><span class="eyebrow__num">06</span>How DIU LostLink Works</p>
+          <h2 class="s-title reveal" style="--d:.08s">From Lost to Found — <span class="grad">Step by Step.</span></h2>
+          <p class="s-sub reveal" style="--d:.16s">A simple seven-step journey from report to return.</p>
+        </header>
+        <div class="flow">
+          <div class="flow__track reveal" style="--d:.25s" id="flowTrack">
+            <div class="flow__rail"><div class="flow__fill" id="flowFill"></div><div class="flow__pulse"></div></div>
+          </div>
+          <div class="flow__detail glass reveal reveal--rise" style="--d:.55s" id="flowDetail" aria-live="polite"></div>
+          <button class="flow__play reveal" style="--d:.7s" id="flowPlay" type="button">
+            <span data-icon="pause"></span><span class="flow__play-label">Auto-play on</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SLIDE 07 — WHY DIU NEEDS LOSTLINK
+      ============================================================ -->
+      <section class="slide slide--why" data-title="Why DIU Needs LostLink" aria-label="Slide 7: Why DIU needs LostLink">
+        <div class="why">
+          <div class="why__copy">
+            <p class="eyebrow reveal"><span class="eyebrow__num">07</span>Why DIU Needs LostLink</p>
+            <h2 class="s-title reveal" style="--d:.08s">Creating a More<br><span class="grad">Organized Campus.</span></h2>
+            <ol class="benefits" id="benefitList"></ol>
+          </div>
+          <div class="analytics reveal reveal--rise" style="--d:.3s" id="analytics"></div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SLIDE 08 — FUTURE SCOPE
+      ============================================================ -->
+      <section class="slide slide--future" data-title="Future Scope" aria-label="Slide 8: Future scope">
+        <header class="s-head">
+          <p class="eyebrow reveal"><span class="eyebrow__num">08</span>Future Scope</p>
+          <h2 class="s-title reveal" style="--d:.08s">Today a Campus Solution.<br><span class="grad">Tomorrow a Bigger Network.</span></h2>
+        </header>
+        <p class="future-note reveal" style="--d:.2s"><span class="badge badge--future">Future Scope</span> Planned ideas — not part of the current system.</p>
+        <div class="roadmap" id="roadmap"></div>
+      </section>
+
+      <!-- ============================================================
+           SLIDE 09 — THANK YOU & QUESTIONS
+      ============================================================ -->
+      <section class="slide slide--thanks" data-title="Thank You" aria-label="Slide 9: Thank you and questions">
+        <div class="thanks__scene" id="thanksScene" aria-hidden="true"></div>
+        <div class="thanks">
+          <div class="thanks__mark reveal reveal--pop" style="--d:.2s">
+            <span class="thanks__ring"></span><span class="thanks__ring thanks__ring--2"></span>
+            <span class="logo-slot" data-logo="icon"></span>
+          </div>
+          <p class="thanks__brand reveal" style="--d:.45s">DIU Lost<span class="grad">Link</span></p>
+          <h2 class="thanks__title reveal" style="--d:.6s">Thank You!</h2>
+          <p class="thanks__qa reveal" style="--d:.8s">Questions &amp; Answers?</p>
+          <p class="tagline tagline--center reveal" style="--d:1s">
+            <span class="tagline__line"></span>
+            <span class="tagline__text">Lost Today. Found Tomorrow.</span>
+            <span class="tagline__line"></span>
+          </p>
+          <div class="thanks__team reveal" style="--d:1.2s" id="finalTeam"></div>
+          <p class="thanks__inst reveal" style="--d:1.4s">Department of Software Engineering <span>·</span> Daffodil International University</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===== Always-visible minimal counter ===== -->
+  <div class="counter" id="counter" aria-live="polite"><b id="counterNow">01</b><span>/</span><span id="counterTotal">09</span></div>
+
+  <!-- ===== Auto-hiding control bar ===== -->
+  <nav class="controls" id="controls" aria-label="Presentation controls">
+    <button class="ctl" id="btnPrev" type="button" title="Previous slide (←)" aria-label="Previous slide"><span data-icon="arrowL"></span></button>
+    <div class="dots" id="dots" role="tablist" aria-label="Slides"></div>
+    <button class="ctl" id="btnNext" type="button" title="Next slide (→ / Space)" aria-label="Next slide"><span data-icon="arrowR"></span></button>
+    <span class="ctl-sep"></span>
+    <button class="ctl ctl--timer" id="btnTimer" type="button" title="Start / pause timer (T)" aria-label="Presentation timer">
+      <span data-icon="clock"></span><span id="timerText">00:00</span><span class="timer-target">/ 07:00</span>
+    </button>
+    <button class="ctl" id="btnRestart" type="button" title="Restart presentation (R)" aria-label="Restart presentation"><span data-icon="restart"></span></button>
+    <button class="ctl" id="btnNotes" type="button" title="Presenter notes (N)" aria-label="Toggle presenter notes"><span data-icon="notes"></span></button>
+    <button class="ctl" id="btnFull" type="button" title="Full screen (F)" aria-label="Toggle full screen"><span data-icon="expand"></span></button>
+  </nav>
+
+  <!-- ===== Presenter notes panel (hidden by default, press N) ===== -->
+  <aside class="notes" id="notes" aria-label="Presenter notes" aria-hidden="true">
+    <div class="notes__head">
+      <div>
+        <p class="notes__kicker">Presenter Notes</p>
+        <p class="notes__slide" id="notesSlide"></p>
+      </div>
+      <button class="ctl" id="btnNotesClose" type="button" aria-label="Close notes"><span data-icon="close"></span></button>
+    </div>
+    <div class="notes__meta" id="notesMeta"></div>
+    <div class="notes__body" id="notesBody"></div>
+    <div class="notes__plan" id="notesPlan"></div>
+  </aside>
+
+  <!-- ===== First-load keyboard hint ===== -->
+  <div class="hint" id="hint" role="status">
+    <span><kbd>←</kbd><kbd>→</kbd> or <kbd>Space</kbd> navigate</span>
+    <span><kbd>F</kbd> full screen</span>
+    <span><kbd>N</kbd> notes</span>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

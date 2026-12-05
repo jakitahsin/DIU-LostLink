@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="DIU LostLink icon">
+  <defs>
+    <linearGradient id="pin" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3DF2CF"/>
+      <stop offset=".55" stop-color="#19D6B5"/>
+      <stop offset="1" stop-color="#1E7FD9"/>
+    </linearGradient>
+    <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#42C8F5" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#42C8F5"/>
+      <stop offset="1" stop-color="#19D6B5" stop-opacity=".15"/>
+    </linearGradient>
+  </defs>
+  <!-- Campus buildings -->
+  <g fill="#5E93C9">
+    <rect x="12" y="58" width="26" height="46" rx="2"/>
+    <rect x="82" y="48" width="28" height="56" rx="2"/>
+  </g>
+  <g fill="#BFE3FF" opacity=".85">
+    <rect x="16" y="64" width="5" height="5" rx="1"/><rect x="24" y="64" width="5" height="5" rx="1"/>
+    <rect x="16" y="74" width="5" height="5" rx="1"/><rect x="24" y="74" width="5" height="5" rx="1"/>
+    <rect x="16" y="84" width="5" height="5" rx="1"/><rect x="24" y="84" width="5" height="5" rx="1"/>
+    <rect x="94" y="54" width="5" height="5" rx="1"/><rect x="102" y="54" width="5" height="5" rx="1"/>
+    <rect x="94" y="64" width="5" height="5" rx="1"/><rect x="102" y="64" width="5" height="5" rx="1"/>
+    <rect x="94" y="74" width="5" height="5" rx="1"/><rect x="102" y="74" width="5" height="5" rx="1"/>
+    <rect x="94" y="84" width="5" height="5" rx="1"/><rect x="102" y="84" width="5" height="5" rx="1"/>
+  </g>
+  <!-- Orbit / connection -->
+  <path d="M8 96 C 30 118, 98 114, 114 76" fill="none" stroke="url(#orbit)" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="114" cy="76" r="3.5" fill="#42C8F5"/>
+  <!-- Location pin -->
+  <path d="M60 110 C60 110 28 78 28 50 A32 32 0 1 1 92 50 C92 78 60 110 60 110Z" fill="url(#pin)"/>
+  <circle cx="60" cy="50" r="22" fill="#071426"/>
+  <!-- Magnifying glass + check -->
+  <circle cx="57" cy="47" r="11" fill="none" stroke="#F4F8FC" stroke-width="4"/>
+  <path d="M65 55 L72.5 62.5" stroke="#F4F8FC" stroke-width="5.5" stroke-linecap="round"/>
+  <path d="M52 47.5 l3.8 3.8 l6.6 -7.4" fill="none" stroke="#19D6B5" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
