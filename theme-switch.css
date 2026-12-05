@@ -19,15 +19,15 @@
 .theme-switch__dot--purple { background: linear-gradient(135deg, #C084FC, #542780); }
 .theme-switch__label { min-width: 46px; text-align: left; }
 
-html[data-theme="blue"] .theme-switch { color: #A6B7C9; }
-html[data-theme="blue"] .theme-switch:hover { background: rgba(66,200,245,.12); color: #F4F8FC; }
-html[data-theme="blue"] .theme-switch__track { background: rgba(166,183,201,.12); }
-html[data-theme="blue"] .theme-switch__dot--blue { opacity: 1; transform: none; box-shadow: 0 0 0 2px #071426, 0 0 0 4px #42C8F5; }
+html[data-mode="blue"] .theme-switch { color: #A6B7C9; }
+html[data-mode="blue"] .theme-switch:hover { background: rgba(66,200,245,.12); color: #F4F8FC; }
+html[data-mode="blue"] .theme-switch__track { background: rgba(166,183,201,.12); }
+html[data-mode="blue"] .theme-switch__dot--blue { opacity: 1; transform: none; box-shadow: 0 0 0 2px #071426, 0 0 0 4px #42C8F5; }
 
-html[data-theme="purple"] .theme-switch { color: #8154B5; }
-html[data-theme="purple"] .theme-switch:hover { background: #F3E8FF; color: #542780; }
-html[data-theme="purple"] .theme-switch__track { background: #F3E8FF; }
-html[data-theme="purple"] .theme-switch__dot--purple { opacity: 1; transform: none; box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #C084FC; }
+html[data-mode="purple"] .theme-switch { color: #8154B5; }
+html[data-mode="purple"] .theme-switch:hover { background: #F3E8FF; color: #542780; }
+html[data-mode="purple"] .theme-switch__track { background: #F3E8FF; }
+html[data-mode="purple"] .theme-switch__dot--purple { opacity: 1; transform: none; box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #C084FC; }
 
 .theme-switch:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 

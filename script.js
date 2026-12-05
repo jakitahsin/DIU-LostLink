@@ -258,7 +258,7 @@ const THEMES = {
     particles: ['192,132,252', '129,84,181'], linkRgb: '129,84,181', linkAlpha: .14, dotAlpha: .3, dotPulse: .15,
   },
 };
-let themeName = document.documentElement.dataset.theme === 'blue' ? 'blue' : 'purple';
+let themeName = document.documentElement.dataset.mode === 'blue' ? 'blue' : 'purple';
 let T = THEMES[themeName];
 
 const ICONS = {
@@ -1169,7 +1169,7 @@ function setTheme(name) {
   themeName = name;
   T = THEMES[name];
   const root = document.documentElement;
-  root.dataset.theme = name;
+  root.dataset.mode = name;
   $('#css-blue').disabled = name !== 'blue';
   $('#css-purple').disabled = name !== 'purple';
   $('#favicon').href = `assets/favicon-${name}.svg`;

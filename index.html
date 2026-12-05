@@ -23,7 +23,7 @@
       var q = (location.search.match(/[?&]theme=(blue|purple)/) || [])[1];
       if (q) t = q;
       if (t !== 'blue' && t !== 'purple') t = 'purple';
-      document.documentElement.setAttribute('data-theme', t);
+      document.documentElement.setAttribute('data-mode', t);
       document.getElementById(t === 'blue' ? 'css-purple' : 'css-blue').disabled = true;
       document.getElementById('favicon').href = 'assets/favicon-' + t + '.svg';
     })();
