@@ -3,11 +3,17 @@
 **Lost & Found Management System** · *Lost Today. Found Tomorrow.*
 A 9-slide, ~7-minute web presentation for three presenters. Plain HTML, CSS and JavaScript. No internet, build step or backend needed.
 
-## Design
+## Design — two colour modes
 
-Light Lavender & Purple design system: lavender `#F3E8FF` and very light purple `#F9F6FF` backgrounds, deep purple `#542780` titles, medium purple `#8154B5` subheadings, charcoal `#30283A` body text, light purple `#C084FC` accents, `#E4D5F5` borders and white cards. The closing slide flips to deep purple.
+The deck has two colour modes. Switch with **one click** on the colour button in the control bar, or press **C**.
+
+- **Purple** (default): light lavender `#F3E8FF` / `#F9F6FF` backgrounds, deep purple `#542780` titles, medium purple `#8154B5` subheadings, charcoal `#30283A` text, `#C084FC` accents, `#E4D5F5` borders, white cards. The closing slide flips to deep purple.
+- **Blue**: dark navy background with teal `#19D6B5` and sky blue `#42C8F5` accents.
+
+Slides, logo, campus art, student art, charts, roadmap, background and favicon all change together. The browser remembers your last choice.
+To open in a set mode, add `?theme=blue` or `?theme=purple` to the link.
+
 Fonts: Poppins (titles, numbers) and Inter (body), loaded from Google Fonts. Offline, the slides fall back to Segoe UI.
-The earlier dark-navy version is saved next to this folder in `DIU-LostLink-Presentation-dark-backup/`.
 
 ## Run it
 
@@ -27,7 +33,8 @@ For a real projector, press **F** to go full screen. Slides are designed at 1600
 | `N` | Open or close the presenter notes |
 | `T` | Start or pause the timer |
 | `R` | Restart (back to slide 1, timer reset) |
-| Move the mouse | Shows the control bar (dots, timer, restart, notes, full screen). It hides again after ~2.5 s |
+| `C` | Switch colour mode (Blue ↔ Purple) |
+| Move the mouse | Shows the control bar (dots, timer, colour mode, restart, notes, full screen). It hides again after ~2.5 s |
 | Swipe left/right | Navigate on touch screens |
 
 The timer starts at your first key press or click. It turns amber 30 s before 7:00 and red after 7:00.
@@ -61,7 +68,7 @@ Until a photo is added, a neutral avatar icon is shown. The console will show a 
 - `speakerNotes`: the script, key points, timing and transitions for every slide
 - `CONFIG.ownershipVerificationImplemented`: leave as `false` if ownership checking is done manually. Step 06 is then marked *"Proposed manual verification step"*. Set it to `true` if it is built into your system, and update the slide 6 speaker note too.
 
-Headings live in `index.html`. Colours are CSS variables at the top of `style.css`.
+Headings live in `index.html`. Page colours are CSS variables at the top of `style-blue.css` and `style-purple.css`. Art and chart colours are in `THEMES` near the top of PART B in `script.js`.
 
 ## Speaking plan (6:50 total)
 
@@ -77,14 +84,17 @@ The full script is in `speaker-notes.md` (printable) and in the in-app notes pan
 
 ```
 index.html                      9 slides + controls + notes panel
-style.css                       design system, layouts, animations, phone layout
-script.js                       config, rendering, navigation, timer, notes, background
+style-blue.css                  Blue mode: design system, layouts, animations, phone layout
+style-purple.css                Purple mode: same, lavender colours
+theme-switch.css                the one-click colour mode button
+script.js                       config, colour modes, rendering, navigation, timer, notes, background
 speaker-notes.md                printable script for all three presenters
 assets/
   logo-horizontal.svg           main logo for dark backgrounds
   logo-horizontal-light.svg     main logo for light backgrounds
   logo-icon.svg                 compact icon-only logo
-  favicon.svg                   small favicon
+  favicon-blue.svg              favicon for Blue mode
+  favicon-purple.svg            favicon for Purple mode
   logo-reference.webp           your original reference image (not used by the slides)
   member1.jpg … member3.jpg     ← add your photos here
 ```

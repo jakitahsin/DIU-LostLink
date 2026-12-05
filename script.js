@@ -160,11 +160,11 @@ const demoChartData = {
   lost:   [14, 19, 16, 24, 21, 27],
   found:  [10, 15, 13, 19, 17, 22],
   categories: [
-    { label: 'Electronics', value: 28, color: '#542780' },
-    { label: 'ID Cards',    value: 24, color: '#8154B5' },
-    { label: 'Bags',        value: 18, color: '#A974E6' },
-    { label: 'Books',       value: 16, color: '#C084FC' },
-    { label: 'Others',      value: 14, color: '#DCC8F6' },
+    { label: 'Electronics', value: 28 },
+    { label: 'ID Cards',    value: 24 },
+    { label: 'Bags',        value: 18 },
+    { label: 'Books',       value: 16 },
+    { label: 'Others',      value: 14 },
   ],
 };
 
@@ -221,6 +221,45 @@ const speakerNotes = [
 /* =====================================================================
    PART B — ICONS, LOGO, ILLUSTRATIONS
    ===================================================================== */
+
+/* =====================================================================
+   COLOUR MODES — art, charts and background follow the active mode.
+   Page colours live in style-blue.css and style-purple.css.
+   ===================================================================== */
+const THEMES = {
+  blue: {
+    label: 'Blue',
+    pin: ['#3DF2CF', '#19D6B5', '#1E7FD9'], orbit: ['#42C8F5', '#19D6B5'], orbitDot: '#42C8F5',
+    logoBldg: '#5E93C9', logoWin: '#BFE3FF', core: '#071426', check: '#19D6B5',
+    face: ['#EEF5FC', '#A9C0D8'], face2: ['#F4F8FC', '#BFD1E3'], side: ['#9BB3CC', '#6F8AA8'], glass: ['#3B93E8', '#14407E'],
+    accent: ['#19D6B5', '#42C8F5'], ground: '#19D6B5', lit: '#8BE6FF', link: '#42C8F5', linkDot: '#42C8F5',
+    roof: '#F4F8FC', roofStroke: 'none', canopy2: '#42C8F5', steps: ['#C9D8E8', '#9FB6CC'], gline: '#42C8F5', glineOp: '.35',
+    rings: ['#19D6B5', '#42C8F5'], tree: ['#0E3B4E', '#129C86', '#17B79C', '#10A68C', '#5FEBD2'],
+    lensFill: '#42C8F5', lensOp: '.14', lensStroke: '#F4F8FC', magRing: '#42C8F5', magRingOp: '.35', handle: '#F4F8FC', glint: '#FFFFFF', glintOp: '.7', magCheck: '#19D6B5',
+    sGround: '#19D6B5', sGroundOp: '.28', sSpot: '#42C8F5', sSpotOp: '.22', hood0: '#1E7FA8', hood1: '#14506F', legs: '#0B2A47', shoe: '#F4F8FC', shoeStroke: 'none',
+    arm1: '#14506F', arm2: '#1E7FA8', phone: '#42C8F5', hair: '#0D1B2A', lanyard: '#42C8F5', card: '#F4F8FC', cardStroke: 'none', band: '#19D6B5', cardInk: '#A6B7C9',
+    barLost: '#42C8F5', barFound: '#19D6B5', donutTrack: 'rgba(166,183,201,.1)', cats: ['#19D6B5', '#42C8F5', '#2B8FD6', '#8BEBD8', '#A6B7C9'],
+    road: ['#19D6B5', '#42C8F5'],
+    particles: ['25,214,181', '66,200,245'], linkRgb: '66,200,245', linkAlpha: .2, dotAlpha: .45, dotPulse: .3,
+  },
+  purple: {
+    label: 'Purple',
+    pin: ['#D3A6FF', '#9A63D8', '#542780'], orbit: ['#C084FC', '#8154B5'], orbitDot: '#C084FC',
+    logoBldg: '#B79BE3', logoWin: '#FFFFFF', core: '#3A1A5C', check: '#C084FC',
+    face: ['#FFFFFF', '#EADCFA'], face2: ['#FFFFFF', '#F1E6FD'], side: ['#D9C6F2', '#BFA5E6'], glass: ['#B08AE6', '#6A3B9C'],
+    accent: ['#C084FC', '#8154B5'], ground: '#C084FC', lit: '#F3E8FF', link: '#C084FC', linkDot: '#8154B5',
+    roof: '#FFFFFF', roofStroke: '#E4D5F5', canopy2: '#C084FC', steps: ['#E4D5F5', '#D3BEEE'], gline: '#C084FC', glineOp: '.6',
+    rings: ['#C084FC', '#8154B5'], tree: ['#8E6BBF', '#B48BE6', '#C9A6F4', '#A77BDD', '#FFFFFF'],
+    lensFill: '#FFFFFF', lensOp: '.55', lensStroke: '#542780', magRing: '#C084FC', magRingOp: '.6', handle: '#542780', glint: '#C084FC', glintOp: '.8', magCheck: '#8154B5',
+    sGround: '#C084FC', sGroundOp: '.35', sSpot: '#FFFFFF', sSpotOp: '.9', hood0: '#8154B5', hood1: '#542780', legs: '#30283A', shoe: '#FFFFFF', shoeStroke: '#E4D5F5',
+    arm1: '#542780', arm2: '#8154B5', phone: '#C084FC', hair: '#30283A', lanyard: '#8154B5', card: '#FFFFFF', cardStroke: '#E4D5F5', band: '#C084FC', cardInk: '#D8C4F2',
+    barLost: '#C084FC', barFound: '#542780', donutTrack: '#F3E8FF', cats: ['#542780', '#8154B5', '#A974E6', '#C084FC', '#DCC8F6'],
+    road: ['#C084FC', '#542780'],
+    particles: ['192,132,252', '129,84,181'], linkRgb: '129,84,181', linkAlpha: .14, dotAlpha: .3, dotPulse: .15,
+  },
+};
+let themeName = document.documentElement.dataset.theme === 'blue' ? 'blue' : 'purple';
+let T = THEMES[themeName];
 
 const ICONS = {
   lost: '<path d="M12 21s-6.5-5.7-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 15.3 12 21 12 21z"/><path d="M10.1 8.3a1.95 1.95 0 1 1 2.8 1.8c-.6.3-.9.8-.9 1.4"/><circle cx="12" cy="13.9" r=".55" fill="currentColor"/>',
@@ -287,14 +326,14 @@ function logoIconSVG() {
   <svg viewBox="0 0 120 120" role="img" aria-label="DIU LostLink logo">
     <defs>
       <linearGradient id="${u}p" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#D3A6FF"/><stop offset=".5" stop-color="#9A63D8"/><stop offset="1" stop-color="#542780"/>
+        <stop offset="0" stop-color="${T.pin[0]}"/><stop offset=".5" stop-color="${T.pin[1]}"/><stop offset="1" stop-color="${T.pin[2]}"/>
       </linearGradient>
       <linearGradient id="${u}o" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0" stop-color="#C084FC" stop-opacity="0"/><stop offset=".55" stop-color="#C084FC"/><stop offset="1" stop-color="#8154B5" stop-opacity=".2"/>
+        <stop offset="0" stop-color="${T.orbit[0]}" stop-opacity="0"/><stop offset=".55" stop-color="${T.orbit[0]}"/><stop offset="1" stop-color="${T.orbit[1]}" stop-opacity=".2"/>
       </linearGradient>
     </defs>
-    <g fill="#B79BE3"><rect x="12" y="58" width="26" height="46" rx="2"/><rect x="82" y="48" width="28" height="56" rx="2"/></g>
-    <g fill="#FFFFFF" opacity=".9">
+    <g fill="${T.logoBldg}"><rect x="12" y="58" width="26" height="46" rx="2"/><rect x="82" y="48" width="28" height="56" rx="2"/></g>
+    <g fill="${T.logoWin}" opacity=".9">
       <rect x="16" y="64" width="5" height="5" rx="1"/><rect x="24" y="64" width="5" height="5" rx="1"/>
       <rect x="16" y="74" width="5" height="5" rx="1"/><rect x="24" y="74" width="5" height="5" rx="1"/>
       <rect x="16" y="84" width="5" height="5" rx="1"/><rect x="24" y="84" width="5" height="5" rx="1"/>
@@ -304,12 +343,12 @@ function logoIconSVG() {
       <rect x="94" y="84" width="5" height="5" rx="1"/><rect x="102" y="84" width="5" height="5" rx="1"/>
     </g>
     <path d="M8 96 C 30 118, 98 114, 114 76" fill="none" stroke="url(#${u}o)" stroke-width="4" stroke-linecap="round"/>
-    <circle cx="114" cy="76" r="3.5" fill="#C084FC"/>
+    <circle cx="114" cy="76" r="3.5" fill="${T.orbitDot}"/>
     <path d="M60 110 C60 110 28 78 28 50 A32 32 0 1 1 92 50 C92 78 60 110 60 110Z" fill="url(#${u}p)"/>
-    <circle cx="60" cy="50" r="22" fill="#3A1A5C"/>
+    <circle cx="60" cy="50" r="22" fill="${T.core}"/>
     <circle cx="57" cy="47" r="11" fill="none" stroke="#F4F8FC" stroke-width="4"/>
     <path d="M65 55 L72.5 62.5" stroke="#F4F8FC" stroke-width="5.5" stroke-linecap="round"/>
-    <path d="M52 47.5 l3.8 3.8 l6.6 -7.4" fill="none" stroke="#C084FC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M52 47.5 l3.8 3.8 l6.6 -7.4" fill="none" stroke="${T.check}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>`;
 }
 
@@ -325,7 +364,7 @@ function campusSVG(u, { magnifier = true, pin = true } = {}) {
         const y = y0 + r * dy;
         s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="url(#${u}gl)"/>`;
         if ((i * 7 + (i >> 2)) % 9 === 0) {
-          s += `<rect class="cs-win lw" style="--d:${(1 + (i % 11) * 0.38).toFixed(2)}s" x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="#F3E8FF"/>`;
+          s += `<rect class="cs-win lw" style="--d:${(1 + (i % 11) * 0.38).toFixed(2)}s" x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${T.lit}"/>`;
         }
       }
     }
@@ -334,11 +373,11 @@ function campusSVG(u, { magnifier = true, pin = true } = {}) {
 
   const tree = (cx, base, r, d) => `
     <g class="cs-tree" style="--d:${d}s">
-      <rect x="${cx - 3}" y="${base - r * 1.2}" width="6" height="${r * 1.2}" fill="#8E6BBF"/>
-      <circle cx="${cx}" cy="${base - r * 1.9}" r="${r}" fill="#B48BE6"/>
-      <circle cx="${cx - r * .6}" cy="${base - r * 1.45}" r="${r * .72}" fill="#C9A6F4"/>
-      <circle cx="${cx + r * .55}" cy="${base - r * 1.5}" r="${r * .78}" fill="#A77BDD"/>
-      <circle cx="${cx - r * .25}" cy="${base - r * 2.35}" r="${r * .45}" fill="#FFFFFF" opacity=".55"/>
+      <rect x="${cx - 3}" y="${base - r * 1.2}" width="6" height="${r * 1.2}" fill="${T.tree[0]}"/>
+      <circle cx="${cx}" cy="${base - r * 1.9}" r="${r}" fill="${T.tree[1]}"/>
+      <circle cx="${cx - r * .6}" cy="${base - r * 1.45}" r="${r * .72}" fill="${T.tree[2]}"/>
+      <circle cx="${cx + r * .55}" cy="${base - r * 1.5}" r="${r * .78}" fill="${T.tree[3]}"/>
+      <circle cx="${cx - r * .25}" cy="${base - r * 2.35}" r="${r * .45}" fill="${T.tree[4]}" opacity=".55"/>
     </g>`;
 
   let panels = '';
@@ -347,25 +386,25 @@ function campusSVG(u, { magnifier = true, pin = true } = {}) {
   return `
   <svg class="campus" viewBox="0 -90 820 640" aria-hidden="true">
     <defs>
-      <linearGradient id="${u}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#EADCFA"/></linearGradient>
-      <linearGradient id="${u}f2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F1E6FD"/></linearGradient>
-      <linearGradient id="${u}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9C6F2"/><stop offset="1" stop-color="#BFA5E6"/></linearGradient>
-      <linearGradient id="${u}gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B08AE6"/><stop offset="1" stop-color="#6A3B9C"/></linearGradient>
-      <linearGradient id="${u}ac" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C084FC"/><stop offset="1" stop-color="#8154B5"/></linearGradient>
-      <linearGradient id="${u}pin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D3A6FF"/><stop offset=".5" stop-color="#9A63D8"/><stop offset="1" stop-color="#542780"/></linearGradient>
-      <radialGradient id="${u}gr" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#C084FC" stop-opacity=".35"/><stop offset="1" stop-color="#C084FC" stop-opacity="0"/></radialGradient>
+      <linearGradient id="${u}f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${T.face[0]}"/><stop offset="1" stop-color="${T.face[1]}"/></linearGradient>
+      <linearGradient id="${u}f2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${T.face2[0]}"/><stop offset="1" stop-color="${T.face2[1]}"/></linearGradient>
+      <linearGradient id="${u}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${T.side[0]}"/><stop offset="1" stop-color="${T.side[1]}"/></linearGradient>
+      <linearGradient id="${u}gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${T.glass[0]}"/><stop offset="1" stop-color="${T.glass[1]}"/></linearGradient>
+      <linearGradient id="${u}ac" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${T.accent[0]}"/><stop offset="1" stop-color="${T.accent[1]}"/></linearGradient>
+      <linearGradient id="${u}pin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${T.pin[0]}"/><stop offset=".5" stop-color="${T.pin[1]}"/><stop offset="1" stop-color="${T.pin[2]}"/></linearGradient>
+      <radialGradient id="${u}gr" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="${T.ground}" stop-opacity=".35"/><stop offset="1" stop-color="${T.ground}" stop-opacity="0"/></radialGradient>
     </defs>
 
     <ellipse class="cs-ground" cx="410" cy="506" rx="430" ry="40" fill="url(#${u}gr)"/>
 
     ${pin ? `<!-- network connections -->
-    <g fill="none" stroke="#C084FC" stroke-width="1.6" stroke-dasharray="5 7" stroke-linecap="round">
+    <g fill="none" stroke="${T.link}" stroke-width="1.6" stroke-dasharray="5 7" stroke-linecap="round">
       <path class="cs-link" style="--d:1.7s" d="M415 -10 C 300 -70, 170 40, 165 150"/>
       <path class="cs-link" style="--d:1.9s" d="M415 -10 C 530 -70, 650 60, 655 172"/>
       <path class="cs-link" style="--d:2.1s" d="M415 -10 C 520 -110, 760 -60, 800 60"/>
       <path class="cs-link" style="--d:2.3s" d="M415 -10 C 300 -110, 60 -60, 30 60"/>
     </g>
-    <g fill="#8154B5">
+    <g fill="${T.linkDot}">
       <circle class="cs-link" style="--d:2.4s" cx="165" cy="150" r="4"/>
       <circle class="cs-link" style="--d:2.5s" cx="655" cy="172" r="4"/>
       <circle class="cs-link" style="--d:2.6s" cx="800" cy="60" r="4"/>
@@ -376,7 +415,7 @@ function campusSVG(u, { magnifier = true, pin = true } = {}) {
     <g class="cs-bldg" style="--d:.15s">
       <rect x="260" y="176" width="22" height="324" fill="url(#${u}s)"/>
       <rect x="70" y="170" width="190" height="330" fill="url(#${u}f)"/>
-      <rect x="64" y="160" width="202" height="12" rx="3" fill="#FFFFFF" stroke="#E4D5F5"/>
+      <rect x="64" y="160" width="202" height="12" rx="3" fill="${T.roof}" stroke="${T.roofStroke}"/>
       ${windows(86, 188, 6, 11, 28, 28, 20, 16)}
     </g>
 
@@ -384,14 +423,14 @@ function campusSVG(u, { magnifier = true, pin = true } = {}) {
     <g class="cs-bldg" style="--d:.28s">
       <rect x="540" y="196" width="20" height="304" fill="url(#${u}s)"/>
       <rect x="560" y="190" width="190" height="310" fill="url(#${u}f)"/>
-      <rect x="554" y="180" width="202" height="12" rx="3" fill="#FFFFFF" stroke="#E4D5F5"/>
+      <rect x="554" y="180" width="202" height="12" rx="3" fill="${T.roof}" stroke="${T.roofStroke}"/>
       ${windows(576, 208, 6, 10, 28, 28, 20, 16)}
     </g>
 
     <!-- centre tower -->
     <g class="cs-bldg" style="--d:.4s">
       <rect x="290" y="100" width="250" height="400" fill="url(#${u}f)"/>
-      <rect x="284" y="88" width="262" height="14" rx="3" fill="#FFFFFF" stroke="#E4D5F5"/>
+      <rect x="284" y="88" width="262" height="14" rx="3" fill="${T.roof}" stroke="${T.roofStroke}"/>
       <rect x="316" y="102" width="48" height="398" fill="url(#${u}gl)"/>
       <path d="M328 102V500M340 102V500M352 102V500" stroke="#FFFFFF" stroke-opacity=".16"/>
       ${windows(384, 122, 5, 11, 30, 30, 22, 18)}
@@ -402,40 +441,120 @@ function campusSVG(u, { magnifier = true, pin = true } = {}) {
       <path d="M250 500 V352 Q415 306 580 352 V500 Z" fill="url(#${u}f2)"/>
       ${panels}
       <path d="M232 354 Q415 296 598 354" stroke="url(#${u}ac)" stroke-width="10" fill="none" stroke-linecap="round"/>
-      <path d="M338 452 Q415 436 492 452" stroke="#C084FC" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M338 452 Q415 436 492 452" stroke="${T.canopy2}" stroke-width="5" fill="none" stroke-linecap="round"/>
       <rect x="384" y="456" width="62" height="44" fill="url(#${u}gl)"/>
       <path d="M415 456V500" stroke="#FFFFFF" stroke-opacity=".35"/>
-      <rect x="362" y="498" width="106" height="5" fill="#E4D5F5"/>
-      <rect x="350" y="503" width="130" height="5" fill="#D3BEEE"/>
+      <rect x="362" y="498" width="106" height="5" fill="${T.steps[0]}"/>
+      <rect x="350" y="503" width="130" height="5" fill="${T.steps[1]}"/>
     </g>
 
     ${tree(118, 508, 24, .9)}${tree(196, 508, 20, 1)}${tree(250, 508, 15, 1.05)}
     ${tree(600, 508, 16, 1.1)}${tree(662, 508, 26, .95)}${tree(752, 508, 21, 1.05)}
 
-    <path class="cs-ground" d="M0 508 H820" stroke="#C084FC" stroke-opacity=".6" stroke-width="1.5"/>
+    <path class="cs-ground" d="M0 508 H820" stroke="${T.gline}" stroke-opacity="${T.glineOp}" stroke-width="1.5"/>
 
     ${pin ? `<!-- glowing location pin above the campus -->
-    <ellipse class="cs-ring" style="--d:2s"   cx="415" cy="88" rx="38" ry="9" fill="none" stroke="#C084FC" stroke-width="2"/>
-    <ellipse class="cs-ring" style="--d:2.9s" cx="415" cy="88" rx="38" ry="9" fill="none" stroke="#8154B5" stroke-width="2"/>
+    <ellipse class="cs-ring" style="--d:2s"   cx="415" cy="88" rx="38" ry="9" fill="none" stroke="${T.rings[0]}" stroke-width="2"/>
+    <ellipse class="cs-ring" style="--d:2.9s" cx="415" cy="88" rx="38" ry="9" fill="none" stroke="${T.rings[1]}" stroke-width="2"/>
     <g transform="translate(415 86) scale(1.3) translate(-60 -110)">
       <g class="cs-pin">
         <path d="M60 110 C60 110 28 78 28 50 A32 32 0 1 1 92 50 C92 78 60 110 60 110Z" fill="url(#${u}pin)"/>
-        <circle cx="60" cy="50" r="22" fill="#3A1A5C"/>
+        <circle cx="60" cy="50" r="22" fill="${T.core}"/>
         <circle cx="57" cy="47" r="11" fill="none" stroke="#F4F8FC" stroke-width="4"/>
         <path d="M65 55 L72.5 62.5" stroke="#F4F8FC" stroke-width="5.5" stroke-linecap="round"/>
-        <path d="M52 47.5 l3.8 3.8 l6.6 -7.4" fill="none" stroke="#C084FC" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M52 47.5 l3.8 3.8 l6.6 -7.4" fill="none" stroke="${T.check}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
       </g>
     </g>` : ''}
 
     ${magnifier ? `
     <!-- scanning magnifying glass -->
     <g class="cs-mag">
-      <circle r="36" fill="#FFFFFF" fill-opacity=".55" stroke="#542780" stroke-width="6"/>
-      <circle r="44" fill="none" stroke="#C084FC" stroke-opacity=".6" stroke-width="1.5"/>
-      <path d="M26 26 L54 54" stroke="#542780" stroke-width="12" stroke-linecap="round"/>
-      <path d="M-20 -14 A26 26 0 0 1 4 -26" stroke="#C084FC" stroke-opacity=".8" stroke-width="4" fill="none" stroke-linecap="round"/>
-      <path class="cs-check" d="M-13 1 l8 8 l17 -19" stroke="#8154B5" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle r="36" fill="${T.lensFill}" fill-opacity="${T.lensOp}" stroke="${T.lensStroke}" stroke-width="6"/>
+      <circle r="44" fill="none" stroke="${T.magRing}" stroke-opacity="${T.magRingOp}" stroke-width="1.5"/>
+      <path d="M26 26 L54 54" stroke="${T.handle}" stroke-width="12" stroke-linecap="round"/>
+      <path d="M-20 -14 A26 26 0 0 1 4 -26" stroke="${T.glint}" stroke-opacity="${T.glintOp}" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <path class="cs-check" d="M-13 1 l8 8 l17 -19" stroke="${T.magCheck}" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
     </g>` : ''}
+  </svg>`;
+}
+
+/* Student illustration (slide 03) */
+function studentSVG() {
+  return `
+<svg viewBox="0 0 600 540" class="student-svg">
+    <defs>
+      <radialGradient id="pGround" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="${T.sGround}" stop-opacity="${T.sGroundOp}"/>
+        <stop offset="1" stop-color="${T.sGround}" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="pSpot" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${T.sSpot}" stop-opacity="${T.sSpotOp}"/>
+        <stop offset="1" stop-color="${T.sSpot}" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="pHoodie" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="${T.hood0}"/>
+        <stop offset="1" stop-color="${T.hood1}"/>
+      </linearGradient>
+    </defs>
+
+    <!-- campus silhouette -->
+    <g class="ps-campus">
+      <rect x="40" y="150" width="150" height="320" rx="4"/>
+      <rect x="210" y="90" width="180" height="380" rx="4"/>
+      <rect x="410" y="170" width="150" height="300" rx="4"/>
+      <g class="ps-win">
+        <rect x="60" y="175" width="110" height="6" rx="3"/><rect x="60" y="205" width="110" height="6" rx="3"/>
+        <rect x="60" y="235" width="110" height="6" rx="3"/><rect x="60" y="265" width="110" height="6" rx="3"/>
+        <rect x="232" y="115" width="136" height="6" rx="3"/><rect x="232" y="145" width="136" height="6" rx="3"/>
+        <rect x="232" y="175" width="136" height="6" rx="3"/><rect x="232" y="205" width="136" height="6" rx="3"/>
+        <rect x="430" y="195" width="110" height="6" rx="3"/><rect x="430" y="225" width="110" height="6" rx="3"/>
+        <rect x="430" y="255" width="110" height="6" rx="3"/><rect x="430" y="285" width="110" height="6" rx="3"/>
+      </g>
+    </g>
+
+    <polygon points="300,0 175,470 425,470" fill="url(#pSpot)" class="ps-spot"/>
+    <ellipse cx="300" cy="470" rx="260" ry="36" fill="url(#pGround)"/>
+
+    <!-- the student -->
+    <g class="ps-student">
+      <rect x="283" y="380" width="15" height="84" rx="7" fill="${T.legs}"/>
+      <rect x="303" y="380" width="15" height="84" rx="7" fill="${T.legs}"/>
+      <ellipse cx="288" cy="466" rx="14" ry="6" fill="${T.shoe}" stroke="${T.shoeStroke}"/>
+      <ellipse cx="314" cy="466" rx="14" ry="6" fill="${T.shoe}" stroke="${T.shoeStroke}"/>
+      <path d="M258 304 Q300 286 342 304 L350 392 Q300 404 250 392 Z" fill="url(#pHoodie)"/>
+      <path d="M262 306 Q248 350 252 386" stroke="${T.arm1}" stroke-width="16" stroke-linecap="round" fill="none"/>
+      <path d="M338 308 Q356 336 334 346" stroke="${T.arm2}" stroke-width="15" stroke-linecap="round" fill="none"/>
+      <rect x="318" y="320" width="18" height="30" rx="4" fill="${T.phone}" class="ps-phone"/>
+      <rect x="293" y="282" width="14" height="16" rx="5" fill="#D9AE8C"/>
+      <circle cx="300" cy="262" r="28" fill="#E8C3A2"/>
+      <path d="M272 258 Q274 228 302 230 Q330 230 330 256 Q318 244 300 246 Q284 246 272 258Z" fill="${T.hair}"/>
+      <circle cx="310" cy="266" r="2.6" fill="${T.hair}"/>
+      <circle cx="292" cy="266" r="2.6" fill="${T.hair}"/>
+      <path d="M294 279 Q301 275 308 279" stroke="${T.hair}" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    </g>
+
+    <!-- missing backpack (dashed outline) -->
+    <g class="ps-missing">
+      <path d="M432 470 V412 a28 28 0 0 1 56 0 V470 Z" />
+      <path d="M450 392 v-8 a10 10 0 0 1 20 0 v8" />
+      <rect x="444" y="430" width="32" height="20" rx="4"/>
+      <text x="460" y="372" text-anchor="middle">?</text>
+    </g>
+
+    <!-- dropped ID card -->
+    <g class="ps-card" transform="rotate(-14 150 450)">
+      <path d="M150 420 Q160 392 182 404" fill="none" stroke="${T.lanyard}" stroke-width="2" opacity=".6"/>
+      <rect x="128" y="424" width="50" height="34" rx="5" fill="${T.card}" stroke="${T.cardStroke}"/>
+      <rect x="128" y="424" width="50" height="9" rx="4" fill="${T.band}"/>
+      <circle cx="141" cy="445" r="6" fill="${T.cardInk}"/>
+      <rect x="152" y="440" width="20" height="3.5" rx="1.75" fill="${T.cardInk}"/>
+      <rect x="152" y="447" width="14" height="3.5" rx="1.75" fill="${T.cardInk}"/>
+    </g>
+
+    <!-- question marks -->
+    <text x="246" y="214" class="ps-q ps-q1">?</text>
+    <text x="350" y="200" class="ps-q ps-q2">?</text>
+    <text x="300" y="176" class="ps-q ps-q3">?</text>
   </svg>`;
 }
 
@@ -659,8 +778,8 @@ function renderAnalytics() {
     const cx = left + gw * i + gw / 2;
     const hl = (d.lost[i] / max) * plotH;
     const hf = (d.found[i] / max) * plotH;
-    bars += `<rect x="${cx - bw - 2}" y="${top + plotH - hl}" width="${bw}" height="${hl}" rx="4" fill="#C084FC" style="--d:${(.8 + i * .08).toFixed(2)}s"/>`;
-    bars += `<rect x="${cx + 2}" y="${top + plotH - hf}" width="${bw}" height="${hf}" rx="4" fill="#542780" style="--d:${(.88 + i * .08).toFixed(2)}s"/>`;
+    bars += `<rect x="${cx - bw - 2}" y="${top + plotH - hl}" width="${bw}" height="${hl}" rx="4" fill="${T.barLost}" style="--d:${(.8 + i * .08).toFixed(2)}s"/>`;
+    bars += `<rect x="${cx + 2}" y="${top + plotH - hf}" width="${bw}" height="${hf}" rx="4" fill="${T.barFound}" style="--d:${(.88 + i * .08).toFixed(2)}s"/>`;
     bars += `<text x="${cx}" y="${H - 6}" text-anchor="middle">${m}</text>`;
   });
 
@@ -669,7 +788,7 @@ function renderAnalytics() {
   let acc = 0;
   const segs = d.categories.map((c, i) => {
     const pct = (c.value / total) * 100;
-    const seg = `<circle class="seg" cx="60" cy="60" r="50" pathLength="100" stroke="${c.color}"
+    const seg = `<circle class="seg" cx="60" cy="60" r="50" pathLength="100" stroke="${T.cats[i % T.cats.length]}"
       stroke-dasharray="${Math.max(pct - 1.2, 0)} ${100 - Math.max(pct - 1.2, 0)}" stroke-dashoffset="${-acc}" style="--d:${(1 + i * .12).toFixed(2)}s"/>`;
     acc += pct;
     return seg;
@@ -690,17 +809,17 @@ function renderAnalytics() {
       <div class="an__card">
         <h4>Items reported per month</h4>
         <svg class="bars" viewBox="0 0 ${W} ${H}" aria-label="Bar chart of demo data">${bars}</svg>
-        <div class="an__legend"><span><i style="background:#C084FC"></i>Lost</span><span><i style="background:#542780"></i>Found</span></div>
+        <div class="an__legend"><span><i style="background:${T.barLost}"></i>Lost</span><span><i style="background:${T.barFound}"></i>Found</span></div>
       </div>
       <div class="an__card donut-wrap">
         <h4>Item categories</h4>
         <div class="donut-box">
           <svg class="donut" viewBox="0 0 120 120" aria-label="Donut chart of demo data">
-            <circle cx="60" cy="60" r="50" fill="none" stroke="#F3E8FF" stroke-width="16"/>${segs}
+            <circle cx="60" cy="60" r="50" fill="none" stroke="${T.donutTrack}" stroke-width="16"/>${segs}
           </svg>
           <div class="donut-center"><b>${d.categories.length}</b><span>categories</span></div>
         </div>
-        <div class="donut-legend">${d.categories.map((c) => `<span><i style="background:${c.color}"></i>${escapeHTML(c.label)}</span>`).join('')}</div>
+        <div class="donut-legend">${d.categories.map((c, i) => `<span><i style="background:${T.cats[i % T.cats.length]}"></i>${escapeHTML(c.label)}</span>`).join('')}</div>
       </div>
     </div>
     <p class="an__foot">${icon('info')} ILLUSTRATIVE DEMO DATA — sample values for demonstration only. Not real DIU usage or recovery figures.</p>`;
@@ -729,7 +848,7 @@ function renderRoadmap() {
   const gap = 36;
   let html = `
     <svg class="rm-svg" viewBox="0 0 1600 900" aria-hidden="true">
-      <defs><linearGradient id="rmGrad" x1="0" x2="1"><stop offset="0" stop-color="#C084FC"/><stop offset="1" stop-color="#542780"/></linearGradient></defs>
+      <defs><linearGradient id="rmGrad" x1="0" x2="1"><stop offset="0" stop-color="${T.road[0]}"/><stop offset="1" stop-color="${T.road[1]}"/></linearGradient></defs>
       <path class="rm-path-bg" d="${d}"/>
       <path class="rm-path" d="${d}" pathLength="1"/>
     </svg>
@@ -991,6 +1110,7 @@ document.addEventListener('keydown', (e) => {
     case 'n': case 'N': toggleNotes(); break;
     case 't': case 'T': toggleTimer(); break;
     case 'r': case 'R': restart(); break;
+    case 'c': case 'C': toggleTheme(); break;
     case 'Escape': if (notesPanel.classList.contains('is-open')) toggleNotes(false); break;
     default:
       if (/^[1-9]$/.test(e.key)) goTo(+e.key - 1);
@@ -1023,8 +1143,50 @@ $('#btnNotes').addEventListener('click', () => toggleNotes());
 $('#btnNotesClose').addEventListener('click', () => toggleNotes(false));
 $('#btnTimer').addEventListener('click', toggleTimer);
 $('#btnRestart').addEventListener('click', restart);
+$('#btnTheme').addEventListener('click', toggleTheme);
 controls.addEventListener('mouseleave', showControls);
 window.addEventListener('resize', fitStage);
+
+/* ---- Colour mode (Blue / Purple) ---- */
+function renderThemedArt() {
+  renderLogos();
+  $('#introScene').innerHTML = campusSVG('c1', { magnifier: true });
+  $('#thanksScene').innerHTML = campusSVG('c9', { magnifier: false, pin: false });
+  $('#problemScene').innerHTML = studentSVG();
+  renderAnalytics();
+  renderRoadmap();
+}
+
+function updateThemeButton() {
+  const btn = $('#btnTheme');
+  if (!btn) return;
+  $('#themeLabel').textContent = T.label;
+  btn.setAttribute('aria-label', `Colour mode: ${T.label}. Click to switch.`);
+}
+
+function setTheme(name) {
+  if (!THEMES[name] || name === themeName) return;
+  themeName = name;
+  T = THEMES[name];
+  const root = document.documentElement;
+  root.dataset.theme = name;
+  $('#css-blue').disabled = name !== 'blue';
+  $('#css-purple').disabled = name !== 'purple';
+  $('#favicon').href = `assets/favicon-${name}.svg`;
+  try { localStorage.setItem('lostlink-theme', name); } catch (e) { /* storage blocked: mode still works */ }
+
+  root.classList.remove('theme-switching');
+  void root.offsetWidth;
+  root.classList.add('theme-switching');
+  setTimeout(() => root.classList.remove('theme-switching'), 600);
+
+  renderThemedArt();
+  if (current === 6) countUp(slides[6]);
+  updateThemeButton();
+  showControls();
+}
+
+function toggleTheme() { setTheme(themeName === 'blue' ? 'purple' : 'blue'); }
 
 /* =====================================================================
    PART E — AMBIENT BACKGROUND (particles + network lines)
@@ -1049,7 +1211,7 @@ function initBackground() {
       vx: (Math.random() - .5) * .16,
       vy: (Math.random() - .5) * .16,
       r: Math.random() * 1.6 + .5,
-      c: Math.random() > .5 ? '192,132,252' : '129,84,181',
+      c: Math.random() > .5 ? 0 : 1,
       tw: Math.random() * Math.PI * 2,
     }));
   }
@@ -1072,8 +1234,8 @@ function initBackground() {
         const dx = a.x - b.x, dy = a.y - b.y;
         const dist2 = dx * dx + dy * dy;
         if (dist2 < LINK * LINK) {
-          const alpha = (1 - Math.sqrt(dist2) / LINK) * .14;
-          ctx.strokeStyle = `rgba(129,84,181,${alpha.toFixed(3)})`;
+          const alpha = (1 - Math.sqrt(dist2) / LINK) * T.linkAlpha;
+          ctx.strokeStyle = `rgba(${T.linkRgb},${alpha.toFixed(3)})`;
           ctx.beginPath();
           ctx.moveTo(a.x + ox * a.r, a.y + oy * a.r);
           ctx.lineTo(b.x + ox * b.r, b.y + oy * b.r);
@@ -1082,8 +1244,8 @@ function initBackground() {
       }
     }
     for (const p of pts) {
-      const glow = .3 + Math.sin(t / 1200 + p.tw) * .15;
-      ctx.fillStyle = `rgba(${p.c},${glow.toFixed(3)})`;
+      const glow = T.dotAlpha + Math.sin(t / 1200 + p.tw) * T.dotPulse;
+      ctx.fillStyle = `rgba(${T.particles[p.c]},${glow.toFixed(3)})`;
       ctx.beginPath();
       ctx.arc(p.x + ox * p.r, p.y + oy * p.r, p.r, 0, Math.PI * 2);
       ctx.fill();
@@ -1104,23 +1266,20 @@ function initBackground() {
    BOOT
    ===================================================================== */
 (function boot() {
-  renderLogos();
   renderIcons();
-  $('#introScene').innerHTML = campusSVG('c1', { magnifier: true });
-  $('#thanksScene').innerHTML = campusSVG('c9', { magnifier: false, pin: false });
+  renderThemedArt();
   renderTeam();
   renderProblems();
   renderSolution();
   renderFeatures();
   renderWorkflow();
   renderBenefits();
-  renderAnalytics();
-  renderRoadmap();
   renderFinalTeam();
   renderDots();
   initBackground();
   fitStage();
   renderTimer();
+  updateThemeButton();
 
   const fromHash = parseInt(location.hash.slice(1), 10);
   goTo(Number.isFinite(fromHash) ? fromHash - 1 : 0);

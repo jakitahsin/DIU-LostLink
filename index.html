@@ -5,13 +5,29 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DIU LostLink — Lost &amp; Found Management System</title>
   <meta name="description" content="DIU LostLink — Lost & Found Management System for Daffodil International University. Lost Today. Found Tomorrow.">
-  <meta name="theme-color" content="#F3E8FF">
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta name="theme-color" content="#542780">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon-purple.svg" id="favicon">
   <!-- Poppins (titles) + Inter (body). Falls back to system fonts when offline. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700;800&display=swap">
-  <link rel="stylesheet" href="style.css">
+  <!-- Two colour modes: Blue (dark navy) and Purple (light lavender). Switch with the control bar or the C key. -->
+  <link rel="stylesheet" href="style-blue.css" id="css-blue">
+  <link rel="stylesheet" href="style-purple.css" id="css-purple">
+  <link rel="stylesheet" href="theme-switch.css">
+  <script>
+    /* Pick the colour mode before first paint: ?theme=blue|purple, else last choice, else purple */
+    (function () {
+      var t = 'purple';
+      try { t = localStorage.getItem('lostlink-theme') || t; } catch (e) {}
+      var q = (location.search.match(/[?&]theme=(blue|purple)/) || [])[1];
+      if (q) t = q;
+      if (t !== 'blue' && t !== 'purple') t = 'purple';
+      document.documentElement.setAttribute('data-theme', t);
+      document.getElementById(t === 'blue' ? 'css-purple' : 'css-blue').disabled = true;
+      document.getElementById('favicon').href = 'assets/favicon-' + t + '.svg';
+    })();
+  </script>
 </head>
 <body>
 
@@ -96,82 +112,8 @@
           <path d="M1144 710 C 1040 710, 1000 640, 900 620" />
         </svg>
 
-        <div class="problem-scene reveal reveal--scene" style="--d:.2s" aria-hidden="true">
-          <svg viewBox="0 0 600 540" class="student-svg">
-            <defs>
-              <radialGradient id="pGround" cx=".5" cy=".5" r=".5">
-                <stop offset="0" stop-color="#C084FC" stop-opacity=".35"/>
-                <stop offset="1" stop-color="#C084FC" stop-opacity="0"/>
-              </radialGradient>
-              <linearGradient id="pSpot" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#FFFFFF" stop-opacity=".9"/>
-                <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
-              </linearGradient>
-              <linearGradient id="pHoodie" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#8154B5"/>
-                <stop offset="1" stop-color="#542780"/>
-              </linearGradient>
-            </defs>
-
-            <!-- campus silhouette -->
-            <g class="ps-campus">
-              <rect x="40" y="150" width="150" height="320" rx="4"/>
-              <rect x="210" y="90" width="180" height="380" rx="4"/>
-              <rect x="410" y="170" width="150" height="300" rx="4"/>
-              <g class="ps-win">
-                <rect x="60" y="175" width="110" height="6" rx="3"/><rect x="60" y="205" width="110" height="6" rx="3"/>
-                <rect x="60" y="235" width="110" height="6" rx="3"/><rect x="60" y="265" width="110" height="6" rx="3"/>
-                <rect x="232" y="115" width="136" height="6" rx="3"/><rect x="232" y="145" width="136" height="6" rx="3"/>
-                <rect x="232" y="175" width="136" height="6" rx="3"/><rect x="232" y="205" width="136" height="6" rx="3"/>
-                <rect x="430" y="195" width="110" height="6" rx="3"/><rect x="430" y="225" width="110" height="6" rx="3"/>
-                <rect x="430" y="255" width="110" height="6" rx="3"/><rect x="430" y="285" width="110" height="6" rx="3"/>
-              </g>
-            </g>
-
-            <polygon points="300,0 175,470 425,470" fill="url(#pSpot)" class="ps-spot"/>
-            <ellipse cx="300" cy="470" rx="260" ry="36" fill="url(#pGround)"/>
-
-            <!-- the student -->
-            <g class="ps-student">
-              <rect x="283" y="380" width="15" height="84" rx="7" fill="#30283A"/>
-              <rect x="303" y="380" width="15" height="84" rx="7" fill="#30283A"/>
-              <ellipse cx="288" cy="466" rx="14" ry="6" fill="#FFFFFF" stroke="#E4D5F5"/>
-              <ellipse cx="314" cy="466" rx="14" ry="6" fill="#FFFFFF" stroke="#E4D5F5"/>
-              <path d="M258 304 Q300 286 342 304 L350 392 Q300 404 250 392 Z" fill="url(#pHoodie)"/>
-              <path d="M262 306 Q248 350 252 386" stroke="#542780" stroke-width="16" stroke-linecap="round" fill="none"/>
-              <path d="M338 308 Q356 336 334 346" stroke="#8154B5" stroke-width="15" stroke-linecap="round" fill="none"/>
-              <rect x="318" y="320" width="18" height="30" rx="4" fill="#C084FC" class="ps-phone"/>
-              <rect x="293" y="282" width="14" height="16" rx="5" fill="#D9AE8C"/>
-              <circle cx="300" cy="262" r="28" fill="#E8C3A2"/>
-              <path d="M272 258 Q274 228 302 230 Q330 230 330 256 Q318 244 300 246 Q284 246 272 258Z" fill="#30283A"/>
-              <circle cx="310" cy="266" r="2.6" fill="#30283A"/>
-              <circle cx="292" cy="266" r="2.6" fill="#30283A"/>
-              <path d="M294 279 Q301 275 308 279" stroke="#30283A" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-            </g>
-
-            <!-- missing backpack (dashed outline) -->
-            <g class="ps-missing">
-              <path d="M432 470 V412 a28 28 0 0 1 56 0 V470 Z" />
-              <path d="M450 392 v-8 a10 10 0 0 1 20 0 v8" />
-              <rect x="444" y="430" width="32" height="20" rx="4"/>
-              <text x="460" y="372" text-anchor="middle">?</text>
-            </g>
-
-            <!-- dropped ID card -->
-            <g class="ps-card" transform="rotate(-14 150 450)">
-              <path d="M150 420 Q160 392 182 404" fill="none" stroke="#8154B5" stroke-width="2" opacity=".6"/>
-              <rect x="128" y="424" width="50" height="34" rx="5" fill="#FFFFFF" stroke="#E4D5F5"/>
-              <rect x="128" y="424" width="50" height="9" rx="4" fill="#C084FC"/>
-              <circle cx="141" cy="445" r="6" fill="#D8C4F2"/>
-              <rect x="152" y="440" width="20" height="3.5" rx="1.75" fill="#D8C4F2"/>
-              <rect x="152" y="447" width="14" height="3.5" rx="1.75" fill="#D8C4F2"/>
-            </g>
-
-            <!-- question marks -->
-            <text x="246" y="214" class="ps-q ps-q1">?</text>
-            <text x="350" y="200" class="ps-q ps-q2">?</text>
-            <text x="300" y="176" class="ps-q ps-q3">?</text>
-          </svg>
+        <div class="problem-scene reveal reveal--scene" id="problemScene" style="--d:.2s" aria-hidden="true">
+          <!-- student illustration is drawn by script.js (studentSVG) so it follows the colour mode -->
         </div>
 
         <div class="problem-cards" id="problemCards"></div>
@@ -325,6 +267,10 @@
     <button class="ctl ctl--timer" id="btnTimer" type="button" title="Start / pause timer (T)" aria-label="Presentation timer">
       <span data-icon="clock"></span><span id="timerText">00:00</span><span class="timer-target">/ 07:00</span>
     </button>
+    <button class="theme-switch" id="btnTheme" type="button" title="Switch colour mode (C)" aria-label="Switch colour mode">
+      <span class="theme-switch__track"><i class="theme-switch__dot theme-switch__dot--blue"></i><i class="theme-switch__dot theme-switch__dot--purple"></i></span>
+      <span class="theme-switch__label" id="themeLabel">Purple</span>
+    </button>
     <button class="ctl" id="btnRestart" type="button" title="Restart presentation (R)" aria-label="Restart presentation"><span data-icon="restart"></span></button>
     <button class="ctl" id="btnNotes" type="button" title="Presenter notes (N)" aria-label="Toggle presenter notes"><span data-icon="notes"></span></button>
     <button class="ctl" id="btnFull" type="button" title="Full screen (F)" aria-label="Toggle full screen"><span data-icon="expand"></span></button>
@@ -349,6 +295,7 @@
     <span><kbd>←</kbd><kbd>→</kbd> or <kbd>Space</kbd> navigate</span>
     <span><kbd>F</kbd> full screen</span>
     <span><kbd>N</kbd> notes</span>
+    <span><kbd>C</kbd> colour mode</span>
   </div>
 
   <script src="script.js"></script>

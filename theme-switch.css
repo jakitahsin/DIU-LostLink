@@ -1,0 +1,37 @@
+/* Colour mode switch (Blue / Purple). Works with both style files. */
+.theme-switch {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 40px; padding: 0 12px 0 8px;
+  border: 0; border-radius: 999px; background: transparent;
+  font: 600 13px/1 Inter, 'Segoe UI', system-ui, sans-serif;
+  cursor: pointer; transition: background .2s ease, color .2s ease;
+}
+.theme-switch__track {
+  display: inline-flex; gap: 4px; padding: 3px;
+  border-radius: 999px;
+}
+.theme-switch__dot {
+  width: 18px; height: 18px; border-radius: 50%;
+  opacity: .45; transform: scale(.85);
+  transition: opacity .25s ease, transform .25s ease, box-shadow .25s ease;
+}
+.theme-switch__dot--blue   { background: linear-gradient(135deg, #19D6B5, #1E7FD9 60%, #071426); }
+.theme-switch__dot--purple { background: linear-gradient(135deg, #C084FC, #542780); }
+.theme-switch__label { min-width: 46px; text-align: left; }
+
+html[data-theme="blue"] .theme-switch { color: #A6B7C9; }
+html[data-theme="blue"] .theme-switch:hover { background: rgba(66,200,245,.12); color: #F4F8FC; }
+html[data-theme="blue"] .theme-switch__track { background: rgba(166,183,201,.12); }
+html[data-theme="blue"] .theme-switch__dot--blue { opacity: 1; transform: none; box-shadow: 0 0 0 2px #071426, 0 0 0 4px #42C8F5; }
+
+html[data-theme="purple"] .theme-switch { color: #8154B5; }
+html[data-theme="purple"] .theme-switch:hover { background: #F3E8FF; color: #542780; }
+html[data-theme="purple"] .theme-switch__track { background: #F3E8FF; }
+html[data-theme="purple"] .theme-switch__dot--purple { opacity: 1; transform: none; box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #C084FC; }
+
+.theme-switch:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+/* soft fade when mode changes */
+html.theme-switching .viewport { animation: themeFade .5s ease; }
+@keyframes themeFade { from { opacity: .55; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { html.theme-switching .viewport { animation: none; } }
