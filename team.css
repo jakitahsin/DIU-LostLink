@@ -1,0 +1,68 @@
+/* Slide 02 team cards: initials avatar, 3D tilt, skill chips, click-to-spotlight.
+   Works with both colour modes (html[data-mode="blue"|"purple"]). */
+
+.team-grid { perspective: 1400px; }
+
+/* keep the entry animation, but let hover/tilt transforms work after it ends */
+.slide.is-active .member { animation-fill-mode: backwards; }
+
+.member {
+  --rx: 0deg; --ry: 0deg;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform .35s var(--ease), box-shadow .4s ease, border-color .3s ease, opacity .4s ease, filter .4s ease;
+}
+.member:hover { transform: translateY(-6px) rotateX(var(--rx)) rotateY(var(--ry)); }
+.member:focus-visible { outline: 3px solid var(--accent, var(--cyan)); outline-offset: 4px; }
+
+/* initials avatar (no photos) */
+.avatar__initials {
+  font-family: var(--font-head, var(--font));
+  font-size: 46px; font-weight: 700; letter-spacing: .02em; line-height: 1;
+  transition: transform .5s var(--ease-back);
+}
+.member:hover .avatar__initials, .member.is-spot .avatar__initials { transform: scale(1.1); }
+.avatar::before { transition: transform 1.2s var(--ease); }
+.member:hover .avatar::before, .member.is-spot .avatar::before { transform: rotate(180deg); }
+
+/* skill chips */
+.member__skills {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+  margin: 18px 0 0; padding: 0; list-style: none;
+}
+.member__skills li {
+  padding: 6px 12px; border-radius: 999px;
+  font-size: 13px; font-weight: 600; line-height: 1.2;
+  transition: transform .35s var(--ease-back), background .3s ease, color .3s ease;
+  transition-delay: calc(var(--k) * 60ms);
+}
+.member:hover .member__skills li, .member.is-spot .member__skills li { transform: translateY(-3px); }
+
+/* spotlight: one card in focus, the others step back */
+.team-grid.has-spot .member:not(.is-spot) { opacity: .42; filter: saturate(.5); transform: scale(.96); }
+.team-grid.has-spot .member.is-spot { transform: translateY(-10px) scale(1.03); }
+
+/* ---- Purple mode ---- */
+html[data-mode="purple"] .avatar__initials {
+  background: linear-gradient(135deg, #8154B5, #542780);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+html[data-mode="purple"] .member__skills li { background: #F3E8FF; color: #542780; border: 1px solid #E4D5F5; }
+html[data-mode="purple"] .member:hover .member__skills li,
+html[data-mode="purple"] .member.is-spot .member__skills li { background: #542780; color: #FFFFFF; border-color: #542780; }
+html[data-mode="purple"] .member.is-spot { border-color: #C084FC; box-shadow: 0 0 0 3px rgba(192,132,252,.35), var(--shadow-md); }
+
+/* ---- Blue mode ---- */
+html[data-mode="blue"] .avatar__initials {
+  background: linear-gradient(135deg, #19D6B5, #42C8F5);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+html[data-mode="blue"] .member__skills li { background: rgba(66,200,245,.1); color: #A6B7C9; border: 1px solid rgba(66,200,245,.22); }
+html[data-mode="blue"] .member:hover .member__skills li,
+html[data-mode="blue"] .member.is-spot .member__skills li { background: linear-gradient(100deg, #19D6B5, #42C8F5); color: #071426; border-color: transparent; }
+html[data-mode="blue"] .member.is-spot { border-color: rgba(25,214,181,.6); box-shadow: 0 0 0 2px rgba(25,214,181,.35), 0 0 50px -10px rgba(25,214,181,.4); }
+
+@media (prefers-reduced-motion: reduce) {
+  .member, .member:hover, .team-grid.has-spot .member { transform: none !important; }
+  .avatar::before, .avatar__initials, .member__skills li { transition: none; }
+}

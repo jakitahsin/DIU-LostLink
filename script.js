@@ -23,35 +23,32 @@ const CONFIG = {
 };
 
 /* ---- Team (Slide 02, Slide 09, presenter notes) --------------------
-   1. Put photos in the assets/ folder (square photos look best).
-   2. Replace the name / id / image values below.                    */
+   Order = speaking order (Presenter 1 speaks first).
+   No photos: each card shows the member's initials.                 */
 const teamMembers = [
   {
-    name: '[MEMBER 1 NAME]',
-    id: '[STUDENT ID 1]',
-    department: 'Software Engineering',
-    designation: 'Project Manager & System Analyst',
-    responsibility: 'Project planning, requirement analysis, documentation, and team coordination.',
-    image: 'assets/member1.jpg',
-    slides: '01 – 03',
-  },
-  {
-    name: '[MEMBER 2 NAME]',
-    id: '[STUDENT ID 2]',
+    name: 'Jaki Tahsin',
+    id: '253-35-603',
     department: 'Software Engineering',
     designation: 'Frontend Developer & UI/UX Designer',
     responsibility: 'User interface design, website layout, frontend development, and user experience.',
-    image: 'assets/member2.jpg',
-    slides: '04 – 06',
+    skills: ['UI/UX Design', 'Frontend', 'Prototyping'],
   },
   {
-    name: '[MEMBER 3 NAME]',
-    id: '[STUDENT ID 3]',
+    name: 'Pritom Hasan',
+    id: '253-35-221',
+    department: 'Software Engineering',
+    designation: 'System Analyst',
+    responsibility: 'Requirement analysis, system design, workflow planning, and documentation.',
+    skills: ['Requirements', 'System Design', 'Documentation'],
+  },
+  {
+    name: 'Musfiq Faisal',
+    id: '253-35-496',
     department: 'Software Engineering',
     designation: 'Backend Developer & Database Engineer',
     responsibility: 'Backend functionality, database management, and system integration.',
-    image: 'assets/member3.jpg',
-    slides: '07 – 09',
+    skills: ['Backend', 'Database', 'Integration'],
   },
 ];
 
@@ -185,8 +182,8 @@ const speakerNotes = [
     points: ['Say the product name and tagline clearly', 'Mention the Department of Software Engineering', 'Give a one-line overview of what is coming'],
     transition: 'First, let me introduce the people behind LostLink.' },
   { title: 'Meet Our Team', presenter: 1, seconds: 45,
-    say: 'I am {m1}, the Project Manager and System Analyst. I handled project planning, requirement analysis, documentation, and team coordination. {m2} is our Frontend Developer and UI/UX Designer, who designed the user interface and built the frontend. {m3} is our Backend Developer and Database Engineer, who built the backend functionality, managed the database, and integrated the system.',
-    points: ['One sentence per member — keep it short', 'Each member can nod or step forward when introduced', 'Mention that all three will present a part'],
+    say: 'I am {m1}, the Frontend Developer and UI/UX Designer. I designed the user interface, the website layout, and the user experience, and built the frontend. {m2} is our System Analyst, who handled requirement analysis, system design, workflow planning, and documentation. {m3} is our Backend Developer and Database Engineer, who built the backend functionality, managed the database, and integrated the system.',
+    points: ['One sentence per member — keep it short', 'Click a card to spotlight that member while you introduce them; click again to clear', 'Mention that all three will present a part'],
     transition: 'Now, let’s understand why we built this system.' },
   { title: 'The Problem', presenter: 1, seconds: 50,
     say: 'Every lost item has a story. Imagine a student leaves a backpack in a classroom, or drops an ID card near the library. What happens next? Today, there is no centralized digital platform to report lost or found items. Information gets scattered across different groups and notice boards. Finding the rightful owner takes time, and tracking who claimed which item is difficult.',
@@ -570,35 +567,49 @@ function renderIcons(root = document) {
   $$('[data-icon]', root).forEach((el) => { el.innerHTML = icon(el.dataset.icon); });
 }
 
+const initials = (name) => name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+
 function renderTeam() {
   const grid = $('#teamGrid');
   grid.innerHTML = teamMembers.map((m, i) => `
-    <article class="member glass" style="--d:${(.3 + i * .14).toFixed(2)}s">
-      <div class="avatar"><div class="avatar__inner">
-        <img src="${escapeHTML(m.image)}" alt="Photo of ${escapeHTML(m.name)}" loading="eager">
-      </div></div>
-      <span class="member__presenter">Presenter ${pad(i + 1)} · Slides ${escapeHTML(m.slides)}</span>
+    <article class="member glass" tabindex="0" role="button" aria-pressed="false"
+      aria-label="${escapeHTML(m.name)}, ${escapeHTML(m.designation)}. Press to spotlight."
+      style="--d:${(.3 + i * .14).toFixed(2)}s">
+      <div class="avatar"><div class="avatar__inner"><span class="avatar__initials">${escapeHTML(initials(m.name))}</span></div></div>
       <h3 class="member__name">${escapeHTML(m.name)}</h3>
       <p class="member__id">ID: ${escapeHTML(m.id)}</p>
       <p class="member__dept">Department of ${escapeHTML(m.department)}</p>
       <p class="member__role">${escapeHTML(m.designation)}</p>
       <div class="member__rule"></div>
       <p class="member__resp">${escapeHTML(m.responsibility)}</p>
+      <ul class="member__skills">${(m.skills || []).map((k, j) => `<li style="--k:${j}">${escapeHTML(k)}</li>`).join('')}</ul>
     </article>`).join('');
 
-  // Photo fallback: show a neutral avatar icon until a real photo is added
-  $$('.avatar__inner img', grid).forEach((img) => {
-    const fallback = () => { img.parentElement.innerHTML = icon('user'); };
-    img.addEventListener('error', fallback, { once: true });
-    if (img.complete && img.naturalWidth === 0) fallback();
-  });
+  const cards = $$('.member', grid);
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Spotlight follows the cursor
-  $$('.member', grid).forEach((card) => {
+  // Spotlight: click (or Enter/Space) a card to focus on that member; again to clear
+  const spotlight = (card) => {
+    const on = !card.classList.contains('is-spot');
+    cards.forEach((c) => { c.classList.toggle('is-spot', on && c === card); c.setAttribute('aria-pressed', String(on && c === card)); });
+    grid.classList.toggle('has-spot', on);
+  };
+
+  cards.forEach((card) => {
     card.addEventListener('pointermove', (e) => {
       const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
-      card.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
+      const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.setProperty('--mx', `${x * 100}%`);
+      card.style.setProperty('--my', `${y * 100}%`);
+      if (!reduce) {
+        card.style.setProperty('--rx', `${((.5 - y) * 8).toFixed(2)}deg`);
+        card.style.setProperty('--ry', `${((x - .5) * 10).toFixed(2)}deg`);
+      }
+    });
+    card.addEventListener('pointerleave', () => { card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg'); });
+    card.addEventListener('click', (e) => { e.stopPropagation(); spotlight(card); });
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); spotlight(card); }
     });
   });
 }

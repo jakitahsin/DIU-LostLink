@@ -45,18 +45,17 @@ The timer starts at your first key press or click. It turns amber 30 s before 7:
 
 Everything editable is at the top of **`script.js`**, in *PART A — EDITABLE CONFIGURATION*.
 
-### Team names, IDs and photos
+### Team names and IDs
 ```js
 const teamMembers = [
-  { name: '[MEMBER 1 NAME]', id: '[STUDENT ID 1]', ..., image: 'assets/member1.jpg' },
+  { name: 'Jaki Tahsin', id: '253-35-603', designation: 'Frontend Developer & UI/UX Designer', skills: [...] },
   ...
 ];
 ```
-1. Copy your photos into `assets/` as `member1.jpg`, `member2.jpg`, `member3.jpg`. Square photos work best.
-2. Replace the `name` and `id` values.
+Change `name`, `id`, `designation`, `responsibility` or `skills` here. Names update everywhere at once: team cards, the Thank You slide, and the speaker notes.
+No photos are used. Each card shows the member's initials.
 
-Names update everywhere at once: team cards, the Thank You slide, and the speaker notes.
-Until a photo is added, a neutral avatar icon is shown. The console will show a harmless "404" for each missing photo.
+**On slide 02**, move the mouse over a card to tilt it. Click a card (or Tab to it and press Enter) to spotlight that member while they are introduced. Click again to clear.
 
 ### Other content you can change
 - `problems`: the five problem cards (slide 3)
@@ -74,9 +73,9 @@ Headings live in `index.html`. Page colours are CSS variables at the top of `sty
 
 | Presenter | Slides | Time |
 |---|---|---|
-| Presenter 1: Project Manager & System Analyst | 01 Intro · 02 Team · 03 Problem | 2:15 |
-| Presenter 2: Frontend Developer & UI/UX Designer | 04 Solution · 05 Features · 06 How it works | 2:30 |
-| Presenter 3: Backend Developer & Database Engineer | 07 Why DIU · 08 Future scope · 09 Thank you | 2:05 |
+| Presenter 1: Jaki Tahsin (Frontend Developer & UI/UX Designer) | 01 Intro · 02 Team · 03 Problem | 2:15 |
+| Presenter 2: Pritom Hasan (System Analyst) | 04 Solution · 05 Features · 06 How it works | 2:30 |
+| Presenter 3: Musfiq Faisal (Backend Developer & Database Engineer) | 07 Why DIU · 08 Future scope · 09 Thank you | 2:05 |
 
 The full script is in `speaker-notes.md` (printable) and in the in-app notes panel (press **N**).
 
@@ -87,6 +86,7 @@ index.html                      9 slides + controls + notes panel
 style-blue.css                  Blue mode: design system, layouts, animations, phone layout
 style-purple.css                Purple mode: same, lavender colours
 theme-switch.css                the one-click colour mode button
+team.css                        slide 02 team cards: initials, tilt, spotlight
 script.js                       config, colour modes, rendering, navigation, timer, notes, background
 speaker-notes.md                printable script for all three presenters
 assets/
@@ -96,7 +96,6 @@ assets/
   favicon-blue.svg              favicon for Blue mode
   favicon-purple.svg            favicon for Purple mode
   logo-reference.webp           your original reference image (not used by the slides)
-  member1.jpg … member3.jpg     ← add your photos here
 ```
 
 ## Honesty notes (already built into the slides)

@@ -1,11 +1,11 @@
 # DIU LostLink: Speaker Notes
 
 Total plan: **6 min 50 s** (about 7 minutes with transitions).
-Replace `[MEMBER 1 NAME]`, `[MEMBER 2 NAME]` and `[MEMBER 3 NAME]` with your names. The in-app notes panel (press **N**) fills them in automatically from `script.js`.
+Team: Jaki Tahsin (253-35-603), Pritom Hasan (253-35-221), Musfiq Faisal (253-35-496). The same notes are in the app (press **N**).
 
 ---
 
-## PRESENTER 1: [MEMBER 1 NAME] · Slides 01–03 · 2:15
+## PRESENTER 1: Jaki Tahsin · Slides 01–03 · 2:15
 
 ### Slide 01: Introduction (0:40)
 **Say:**
@@ -16,7 +16,7 @@ Replace `[MEMBER 1 NAME]`, `[MEMBER 2 NAME]` and `[MEMBER 3 NAME]` with your nam
 
 ### Slide 02: Meet Our Team (0:45)
 **Say:**
-"I am [MEMBER 1 NAME], the Project Manager and System Analyst. I handled project planning, requirement analysis, documentation, and team coordination. [MEMBER 2 NAME] is our Frontend Developer and UI/UX Designer, who designed the user interface and built the frontend. [MEMBER 3 NAME] is our Backend Developer and Database Engineer, who built the backend functionality, managed the database, and integrated the system."
+"I am Jaki Tahsin, the Frontend Developer and UI/UX Designer. I designed the user interface, the website layout, and the user experience, and built the frontend. Pritom Hasan is our System Analyst, who handled requirement analysis, system design, workflow planning, and documentation. Musfiq Faisal is our Backend Developer and Database Engineer, who built the backend functionality, managed the database, and integrated the system."
 
 **Key points:** one sentence per member · each member nods or steps forward · all three will present
 **Transition:** "Now, let's understand why we built this system."
@@ -26,15 +26,15 @@ Replace `[MEMBER 1 NAME]`, `[MEMBER 2 NAME]` and `[MEMBER 3 NAME]` with your nam
 "Every lost item has a story. Imagine a student leaves a backpack in a classroom, or drops an ID card near the library. What happens next? Today, there is no centralized digital platform to report lost or found items. Information gets scattered across different groups and notice boards. Finding the rightful owner takes time, and tracking who claimed which item is difficult."
 
 **Key points:** tell it as a short story · cover the five cards · no statistics (these are common situations, not measured data)
-**Transition → Presenter 2:** "So how can we solve this? [MEMBER 2 NAME] will now introduce our solution."
+**Transition → Presenter 2:** "So how can we solve this? Pritom Hasan will now introduce our solution."
 
 ---
 
-## PRESENTER 2: [MEMBER 2 NAME] · Slides 04–06 · 2:30
+## PRESENTER 2: Pritom Hasan · Slides 04–06 · 2:30
 
 ### Slide 04: Our Solution (0:50)
 **Say:**
-"Thank you, [MEMBER 1 NAME]. Our solution is DIU LostLink: one campus, one platform, one connection. It is a centralized Lost and Found Management System. With LostLink, students can report lost belongings, report found belongings, browse item records, search for a specific item, and submit a claim for a found item. On the right is a concept view of the dashboard. Notice how one simple search connects a lost backpack with a found one."
+"Thank you, Jaki Tahsin. Our solution is DIU LostLink: one campus, one platform, one connection. It is a centralized Lost and Found Management System. With LostLink, students can report lost belongings, report found belongings, browse item records, search for a specific item, and submit a claim for a found item. On the right is a concept view of the dashboard. Notice how one simple search connects a lost backpack with a found one."
 
 **Key points:** one platform replaces scattered posts · five core actions · point at the search demo
 **Transition:** "Let's look at the features in more detail."
@@ -51,15 +51,15 @@ Replace `[MEMBER 1 NAME]`, `[MEMBER 2 NAME]` and `[MEMBER 3 NAME]` with your nam
 "Here is the complete journey. One: a student reports a lost or found item. Two: the item record is created. Three: other students browse or search the records. Four: a matching item is identified. Five: a claim request is submitted. Six: ownership is checked. At this stage we propose this as a manual verification step. And seven: the item is returned to its rightful owner."
 
 **Key points:** steps auto-advance every 5 s (click any step to take control) · be clear that step 06 is a *proposed manual* step
-**Transition → Presenter 3:** "That is how an item goes from lost to found. Now [MEMBER 3 NAME] will explain why DIU needs LostLink."
+**Transition → Presenter 3:** "That is how an item goes from lost to found. Now Musfiq Faisal will explain why DIU needs LostLink."
 
 ---
 
-## PRESENTER 3: [MEMBER 3 NAME] · Slides 07–09 · 2:05
+## PRESENTER 3: Musfiq Faisal · Slides 07–09 · 2:05
 
 ### Slide 07: Why DIU Needs LostLink (0:55)
 **Say:**
-"Thank you, [MEMBER 2 NAME]. So why does DIU need LostLink? First, a better student experience: reporting and searching becomes easy. Second, centralized management: all lost and found information is organized in one place. Third, time efficiency: students spend less time searching. Fourth, improved communication: the platform connects people who lose items with people who find them. And fifth, it supports a more organized, technology-friendly campus. The dashboard on the right uses illustrative demo data only. It shows the kind of insight the university could see once the system is in use."
+"Thank you, Pritom Hasan. So why does DIU need LostLink? First, a better student experience: reporting and searching becomes easy. Second, centralized management: all lost and found information is organized in one place. Third, time efficiency: students spend less time searching. Fourth, improved communication: the platform connects people who lose items with people who find them. And fifth, it supports a more organized, technology-friendly campus. The dashboard on the right uses illustrative demo data only. It shows the kind of insight the university could see once the system is in use."
 
 **Key points:** speak from the university's point of view · five benefits, one line each · say clearly that the chart is demo data
 **Transition:** "And this is only the beginning."
