@@ -35,7 +35,7 @@ const teamMembers = [
     skills: ['UI/UX Design', 'Frontend', 'Prototyping'],
   },
   {
-    name: 'Pritom Hasan',
+    name: 'Pritom Sarker',
     id: '253-35-221',
     department: 'Software Engineering',
     designation: 'System Analyst',

@@ -74,7 +74,7 @@ Headings live in `index.html`. Page colours are CSS variables at the top of `sty
 | Presenter | Slides | Time |
 |---|---|---|
 | Presenter 1: Jaki Tahsin (Frontend Developer & UI/UX Designer) | 01 Intro · 02 Team · 03 Problem | 2:15 |
-| Presenter 2: Pritom Hasan (System Analyst) | 04 Solution · 05 Features · 06 How it works | 2:30 |
+| Presenter 2: Pritom Sarker (System Analyst) | 04 Solution · 05 Features · 06 How it works | 2:30 |
 | Presenter 3: Musfiq Faisal (Backend Developer & Database Engineer) | 07 Why DIU · 08 Future scope · 09 Thank you | 2:05 |
 
 The full script is in `speaker-notes.md` (printable) and in the in-app notes panel (press **N**).
